@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Do I Take the Miles?</title>
-<meta name="claude:search" content="A checkout calculator for Singapore shoppers that says whether to take a discount or pay with a miles card. Enter the bill, the discount, miles per dollar, what a mile is worth to you and any card fee the merchant adds, and choose S$1 or S$5 earning blocks and whether the fee earns miles; it shows the final price with and without the card, and a large panel answers take the miles (green), take the discount or avoid the fee (both blue). Also shows two Instagram accounts to follow. Also known as a miles vs cashback calculator.">
+<meta name="claude:search" content="A checkout calculator for Singapore shoppers that says whether to take a discount or pay with a miles card. Enter the bill, the discount, miles per dollar, what a mile is worth to you and any card fee the merchant adds, and choose S$1 or S$5 earning blocks and whether the fee earns miles; it shows the final price with and without the card, and a large panel answers take the miles (green), take the discount or avoid the fee (both blue). Also shows previews of two Instagram profiles to follow. Also known as a miles vs cashback calculator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@400;600;700&display=swap">
 <style>
 /* Colours: light-dark(light mode, dark mode) */
@@ -84,8 +84,11 @@ button:focus-visible,#follow a:focus-visible{outline:3px solid var(--focus);outl
 #copy{align-self:flex-start;border-color:currentColor}
 
 /* Instagram */
-#follow>div{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-#follow a{flex:1 1 210px;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:15px;line-height:1.3}
+#follow{padding-bottom:clamp(28px,4vw,48px)}
+#follow>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,326px),1fr));gap:16px;margin-top:10px;align-items:start}
+#follow blockquote{margin:0}
+#follow iframe{width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important}
+#follow a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:15px;line-height:1.3}
 #follow b{display:block;font-size:17px}
 #follow a:hover b{text-decoration:underline}
 .photo{flex:none;width:60px;height:60px;padding:3px;border-radius:50%;background:linear-gradient(45deg,#f9a13a,#e1306c 55%,#8a3ab9)}
@@ -174,16 +177,21 @@ button:focus-visible,#follow a:focus-visible{outline:3px solid var(--focus);outl
       <div class="why"><p id="lead"></p><p id="cpm"></p></div>
       <button type="button" id="copy">Copy this result</button>
     </div>
-    <div id="follow">
-      <h2>Follow us on Instagram</h2>
-      <div>
-        <!-- To use a photo, replace <span>J</span> with <img alt="" src="..."> -->
-        <a href="https://www.instagram.com/thatjustinng/" target="_blank" rel="noopener"><span class="photo" aria-hidden="true"><span>J</span></span><span><b>@thatjustinng</b>Follow</span></a>
-        <a href="https://www.instagram.com/amandalpaca/" target="_blank" rel="noopener"><span class="photo" aria-hidden="true"><span>A</span></span><span><b>@amandalpaca</b>Follow</span></a>
-      </div>
-    </div>
   </div>
 
+</section>
+
+<section class="wrap" id="follow">
+  <h2>Follow us on Instagram</h2>
+  <!-- Instagram's script swaps each blockquote for a profile preview. The links inside show if it can't load. -->
+  <div>
+    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/thatjustinng/" data-instgrm-version="14">
+      <a href="https://www.instagram.com/thatjustinng/" target="_blank" rel="noopener"><span class="photo" aria-hidden="true"><span>J</span></span><span><b>@thatjustinng</b>Follow</span></a>
+    </blockquote>
+    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/amandalpaca/" data-instgrm-version="14">
+      <a href="https://www.instagram.com/amandalpaca/" target="_blank" rel="noopener"><span class="photo" aria-hidden="true"><span>A</span></span><span><b>@amandalpaca</b>Follow</span></a>
+    </blockquote>
+  </div>
 </section>
 
 <section class="note" aria-label="About these estimates"><div class="wrap">
@@ -315,6 +323,17 @@ $('copy').addEventListener('click',async()=>{
   clearTimeout(timer);
   timer=setTimeout(()=>$('copy').textContent='Copy this result',1800);
 });
+
+// Load Instagram's previews only when the visitor scrolls near them
+const near=new IntersectionObserver(seen=>{
+  if(!seen.some(e=>e.isIntersecting))return;
+  near.disconnect();
+  const s=document.createElement('script');
+  s.async=true;
+  s.src='https://www.instagram.com/embed.js';
+  document.body.append(s);
+},{rootMargin:'400px'});
+near.observe($('follow'));
 
 // On Claude only: keeps what someone typed when the page updates while open
 const hot=window.claude?.hot;
