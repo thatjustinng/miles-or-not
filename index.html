@@ -25,15 +25,16 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,#word{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
 h1,h2,#word{text-transform:uppercase}
-h1{font-size:clamp(34px,5vw,50px)}
+h1{font-size:clamp(34px,6.4vw,72px)}
 h2{font-size:24px}
 p{margin:0}
 .wrap{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
 .top{display:grid;gap:20px;padding-block:20px 28px}
+.top header{grid-column:1/-1}
 .sub{color:var(--soft);margin-top:6px}
 
 /* Form */
-.rows{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.rows{display:flex;flex-direction:column;gap:16px}
 label,.label{display:block;font-weight:600;font-size:15px}
 .box{display:flex;align-items:center;height:50px;margin-top:4px;padding-inline:10px;border:2px solid var(--line);border-radius:6px}
 .box:focus-within{border-color:var(--focus);outline:2px solid var(--focus)}
@@ -108,7 +109,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .note p{max-width:80ch}
 
 @media(min-width:700px){
-  .top{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.5vw,40px);padding-block:32px 48px}
+  .top{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(20px,3.5vw,40px);padding-block:32px 48px}
   #out{padding:clamp(20px,2.6vw,28px)}
   #word{font-size:clamp(44px,6.4vw,70px)}
 }
@@ -119,9 +120,12 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 <main>
 <section class="wrap top">
 
-  <div>
+  <header>
     <h1>Should I Take the Miles?</h1>
     <p class="sub">Fill in the following</p>
+  </header>
+
+  <div>
     <div class="rows">
 
       <div>
