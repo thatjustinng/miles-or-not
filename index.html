@@ -91,9 +91,8 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .off:not(:focus-within) :is(.box,button):hover{border-color:var(--ink)}
 
 /* Final price, and the fee question that slides out from under it */
-.final{padding-block:10px;border-top:1.5px solid var(--line);border-bottom:4.5px solid var(--line)}
-.final p{font-size:15px;color:var(--soft)}
-.final b{display:block;font-size:22px;line-height:1.25;color:var(--ink)}
+.final{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:10px;font-size:16px;font-weight:600;border-top:1.5px solid var(--line);border-bottom:4.5px solid var(--line)}
+.final b{font-size:22px;line-height:1.25}
 .drawer{display:grid;grid-template-rows:0fr;margin:-16px -5px 0;visibility:hidden;transition:grid-template-rows .35s ease,margin .35s ease,visibility 0s .35s}
 .drawer>div{overflow:hidden;min-height:0}
 .drawer>div>div{padding:0 5px 5px;transform:translateY(-100%);transition:transform .35s ease}
@@ -198,10 +197,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
         </div>
       </div>
 
-      <div class="line final" aria-live="polite">
-        <p>Final price w/o card<b id="priceCash"></b></p>
-        <p>Final price w/ card<b id="priceCard"></b></p>
-      </div>
+      <p class="final" aria-live="polite">Final price <b id="price"></b></p>
 
       <div class="drawer" id="feeMiles"><div><div role="group" aria-labelledby="feeMilesLabel">
         <span class="label" id="feeMilesLabel">Do you earn miles on the fee?</span>
@@ -358,8 +354,8 @@ function draw(){
   $('cpm').textContent=cpm;
 
   $('unit').textContent=choice.unit;
-  $('priceCash').textContent=money(c.bill-c.saved);
-  $('priceCard').textContent=money(c.charged);
+  // Only one of discount and fee applies at a time
+  $('price').textContent=money(c.charged-c.saved);
   $('feeMiles').classList.toggle('open',c.fee>0);
   $('discSide').classList.toggle('off',side!=='disc');
   $('feeSide').classList.toggle('off',side!=='fee');
