@@ -111,7 +111,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .row b span:last-child{flex:none}
 .bar{display:flex;height:34px;margin-top:3px;border:2px solid currentColor;border-radius:4px;overflow:hidden}
 .bar::before{content:"";flex:0 1 var(--w,0%);background:currentColor;transition:flex-basis .25s}
-.gain{flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:0 2px;background:var(--miles-gain);color:#fff;font:700 14px Inter,sans-serif;white-space:nowrap}
+.gain{flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:0 2px;background:var(--miles-gain);color:#fff;font:700 11px Inter,sans-serif;white-space:nowrap}
 #cashBar .gain{background:var(--cash-gain)}
 .gain:empty{padding:0;min-width:3px}
 .gain[hidden]{display:none}
@@ -312,9 +312,9 @@ const pen=document.createElement('canvas').getContext('2d');
 function bar(id,own,rival,top,wins){
   const el=$(id),gain=el.firstElementChild,solid=(wins?rival:own)/top*100;
   const label=wins?'+'+money(own-rival):'';
-  // Largest size that fits the coloured part; blank if none does
-  const room=el.clientWidth*(100-solid)/100-4;
-  const size=[14,13,12,11].find(px=>{pen.font=`700 ${px}px Inter,sans-serif`;return pen.measureText(label).width<=room});
+  // Largest size that fits the coloured part with space around it; the smallest may fill it. Blank if none fits
+  const room=el.clientWidth*(100-solid)/100;
+  const size=[11,10,9].find(px=>{pen.font=`700 ${px}px Inter,sans-serif`;return pen.measureText(label).width<=room-(px>9?10:4)});
   el.style.setProperty('--w',solid+'%');
   gain.hidden=!wins;
   gain.style.fontSize=size+'px';
