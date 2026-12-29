@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do I Take the Miles?</title>
+<meta name="claude:search" content="A checkout calculator for Singapore shoppers that says whether to take a discount or pay with a miles card. Enter the bill, the discount, miles per dollar, what a mile is worth to you and any card fee the merchant adds, and choose S$1 or S$5 earning blocks and whether the fee earns miles; it shows the final price with and without the card, and a large panel answers take the miles (green), take the discount or avoid the fee (both blue). Also shows two Instagram accounts to follow. Also known as a miles vs cashback calculator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@400;600;700&display=swap">
+<style>
+/* Colours: light-dark(light mode, dark mode) */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#101216); --ink:light-dark(#15171c,#f1f2f4); --soft:light-dark(#5a5f69,#a9afba);
+  --line:light-dark(#8b909a,#6d7480); --focus:light-dark(#1546d8,#8fabff);
+  --off:light-dark(#e6e8ec,#2a2e36); --off-line:light-dark(#a9aeb8,#4b515c);
+  --cash:#0a2db0; --cash-gain:#2b84ff; --miles:#006b34; --miles-gain:#00a046;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* Base */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,#word{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+h1,#word{text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:24px}
+p{margin:0}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+.top{display:grid;gap:20px;padding-block:20px 28px}
+.sub{color:var(--soft);margin-top:6px}
+
+/* Form */
+.rows{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+label,.label{display:block;font-weight:600;font-size:15px}
+.box{display:flex;align-items:center;height:50px;margin-top:4px;padding-inline:10px;border:2px solid var(--line);border-radius:6px}
+.box:focus-within{border-color:var(--focus);outline:2px solid var(--focus)}
+.box span{flex:none;color:var(--soft);font-size:15px}
+input{flex:1;width:100%;height:100%;padding:0 6px;border:0;outline:0;background:none;color:inherit;font:600 20px Barlow,sans-serif}
+button{min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:6px;background:none;color:inherit;font:600 15px Barlow,sans-serif;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,#follow a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.chips{display:flex;gap:6px;margin-top:6px}
+.chips button{flex:1;padding:0 4px}
+.line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:4px}
+.line .box,.line .chips{margin-top:0}
+.line button{min-height:50px}
+
+/* Discount OR fee */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+.or{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700}
+.or::before,.or::after{content:"";flex:1;width:2px;background:var(--line)}
+.off:not(:focus-within){color:var(--soft);cursor:pointer}
+.off:not(:focus-within) :is(.box,button){background:var(--off);border-color:var(--off-line);color:inherit}
+.off:not(:focus-within) :is(.box,button):hover{border-color:var(--ink)}
+
+/* Final price, and the fee question that slides out from under it */
+.final{padding-block:10px;border-top:1.5px solid var(--line);border-bottom:4.5px solid var(--line)}
+.final p{font-size:15px;color:var(--soft)}
+.final b{display:block;font-size:22px;line-height:1.25;color:var(--ink)}
+.drawer{display:grid;grid-template-rows:0fr;margin:-16px -5px 0;visibility:hidden;transition:grid-template-rows .35s ease,margin .35s ease,visibility 0s .35s}
+.drawer>div{overflow:hidden;min-height:0}
+.drawer>div>div{padding:0 5px 5px;transform:translateY(-100%);transition:transform .35s ease}
+.drawer.open{grid-template-rows:1fr;margin:0 -5px -5px;visibility:visible;transition-delay:0s}
+.drawer.open>div>div{transform:none}
+
+/* Answer panel */
+.right{display:flex;flex-direction:column;gap:16px}
+#out{flex:1;display:flex;flex-direction:column;gap:14px;padding:24px 20px;border-radius:10px;background:var(--cash);color:#fff;transition:background .25s,color .25s}
+#out.miles{background:var(--miles)}
+#out.empty{background:var(--ink);color:var(--bg)}
+#out p:empty{display:none}
+#word{font-size:clamp(50px,9vw,92px);line-height:.9}
+.row b{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.row b span:last-child{flex:none}
+.bar{display:flex;height:34px;margin-top:3px;border:2px solid currentColor;border-radius:4px;overflow:hidden}
+.bar::before{content:"";flex:0 1 var(--w,0%);background:currentColor;transition:flex-basis .25s}
+.gain{flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:0 2px;background:var(--miles-gain);color:#fff;font:700 14px Barlow,sans-serif;white-space:nowrap}
+#cashBar .gain{background:var(--cash-gain)}
+.gain:empty{padding:0;min-width:3px}
+.gain[hidden]{display:none}
+.why{display:grid;gap:4px;margin-block:10px}
+#lead{font-size:18px;font-weight:600;line-height:1.3}
+#copy{align-self:flex-start;border-color:currentColor}
+
+/* Instagram */
+#follow>div{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+#follow a{flex:1 1 210px;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:15px;line-height:1.3}
+#follow b{display:block;font-size:17px}
+#follow a:hover b{text-decoration:underline}
+.photo{flex:none;width:60px;height:60px;padding:3px;border-radius:50%;background:linear-gradient(45deg,#f9a13a,#e1306c 55%,#8a3ab9)}
+.photo>*{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border:2px solid var(--ink);border-radius:50%;object-fit:cover;background:var(--bg);color:var(--ink);font:700 24px Barlow,sans-serif}
+
+/* Estimates note */
+.note{margin-bottom:clamp(28px,4vw,48px);padding-block:22px;background:light-dark(#15171c,#1d2129);color:#fff}
+.note p{max-width:80ch}
+
+@media(min-width:700px){
+  .top{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.5vw,40px);padding-block:32px 48px}
+  #out{padding:clamp(20px,2.6vw,28px)}
+  #word{font-size:clamp(44px,6.4vw,70px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="wrap top">
+
+  <div>
+    <h1>Do I Take the Miles?</h1>
+    <p class="sub">Fill in the following</p>
+    <div class="rows">
+
+      <div>
+        <label for="bill">Full Bill</label>
+        <div class="box"><span>S$</span><input type="text" inputmode="decimal" id="bill" value="100" autocomplete="off"></div>
+      </div>
+
+      <div class="pair">
+        <div id="discSide">
+          <label for="disc">Discount for NOT using CC</label>
+          <div class="box"><input type="text" inputmode="decimal" id="disc" value="5" autocomplete="off"><span id="unit">%</span></div>
+          <div class="chips" data-choice="unit"><button type="button" data-v="%" aria-label="Discount in percent">%</button><button type="button" data-v="S$" aria-label="Discount in dollars">S$</button></div>
+        </div>
+        <span class="or">OR</span>
+        <div id="feeSide">
+          <label for="fee">Fee for USING CC</label>
+          <div class="box"><input type="text" inputmode="decimal" id="fee" value="0" autocomplete="off"><span>%</span></div>
+          <div class="chips" data-for="fee"><button type="button">2</button><button type="button">3</button><button type="button">3.25</button></div>
+        </div>
+      </div>
+
+      <div class="line final" aria-live="polite">
+        <p>Final price without card<b id="priceCash"></b></p>
+        <p>Final price with card<b id="priceCard"></b></p>
+      </div>
+
+      <div class="drawer" id="feeMiles"><div><div role="group" aria-labelledby="feeMilesLabel">
+        <span class="label" id="feeMilesLabel">Do you earn miles on the fee?</span>
+        <div class="chips" data-choice="feeMiles"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div>
+      </div></div></div>
+
+      <div>
+        <label for="mpd">Miles you’re earning per S$1</label>
+        <div class="line">
+          <div class="box"><input type="text" inputmode="decimal" id="mpd" value="4" autocomplete="off"><span>mpd</span></div>
+          <div class="chips" data-for="mpd"><button type="button">1.2</button><button type="button">2</button><button type="button">4</button></div>
+        </div>
+      </div>
+
+      <div role="group" aria-labelledby="blockLabel">
+        <span class="label" id="blockLabel">Miles are counted in blocks of</span>
+        <div class="chips" data-choice="block"><button type="button" data-v="1">S$1</button><button type="button" data-v="5">S$5</button></div>
+      </div>
+
+      <div>
+        <label for="val">How you value each mile</label>
+        <div class="line">
+          <div class="box"><input type="text" inputmode="decimal" id="val" value="1.5" autocomplete="off"><span>cents</span></div>
+          <div class="chips" data-for="val"><button type="button">1</button><button type="button">1.5</button><button type="button">2</button></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="right">
+    <div id="out" aria-live="polite">
+      <div id="word"></div>
+      <div class="row"><b><span id="cashLabel"></span><span id="cashValue"></span></b><div class="bar" id="cashBar"><span class="gain" hidden></span></div></div>
+      <div class="row"><b><span id="milesLabel"></span><span id="milesValue"></span></b><div class="bar" id="milesBar"><span class="gain" hidden></span></div></div>
+      <p id="rounding"></p>
+      <div class="why"><p id="lead"></p><p id="cpm"></p></div>
+      <button type="button" id="copy">Copy this result</button>
+    </div>
+    <div id="follow">
+      <h2>Follow us on Instagram</h2>
+      <div>
+        <!-- To use a photo, replace <span>J</span> with <img alt="" src="..."> -->
+        <a href="https://www.instagram.com/thatjustinng/" target="_blank" rel="noopener"><span class="photo" aria-hidden="true"><span>J</span></span><span><b>@thatjustinng</b>Follow</span></a>
+        <a href="https://www.instagram.com/amandalpaca/" target="_blank" rel="noopener"><span class="photo" aria-hidden="true"><span>A</span></span><span><b>@amandalpaca</b>Follow</span></a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="note" aria-label="About these estimates"><div class="wrap">
+  <p>Estimates only, not financial advice. Spending is rounded down to the nearest S$1 or S$5 before miles are counted. Check your card’s terms for which one applies.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const all=sel=>[...document.querySelectorAll(sel)];
+const num=id=>Math.max(0,parseFloat($(id).value.replace(/[,\s$]/g,''))||0);
+const money=n=>'S$'+n.toLocaleString('en-SG',{minimumFractionDigits:2,maximumFractionDigits:2});
+const whole=n=>Math.round(n).toLocaleString('en-SG');
+const trim=(n,places)=>String(+n.toFixed(places));
+
+// Button choices, and which of discount or fee is in use
+const choice={unit:'%',feeMiles:'yes',block:'1'};
+let side='disc',copyText='';
+
+// Card details are remembered between visits
+const KEY='miles-or-discount';
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'{}');
+  for(const id of ['mpd','val'])if(typeof s[id]==='string'&&s[id])$(id).value=s[id];
+  if(s.block===5)choice.block='5';
+  if(s.feeMiles===false)choice.feeMiles='no';
+}catch(e){}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({mpd:$('mpd').value,val:$('val').value,block:+choice.block,feeMiles:choice.feeMiles==='yes'}))}catch(e){}
+}
+
+function calc(){
+  const bill=num('bill'),disc=num('disc'),fee=num('fee')/100,value=num('val')/100,block=+choice.block;
+  const saved=Math.min(choice.unit==='%'?bill*disc/100:disc,bill);
+  const charged=bill*(1+fee);
+  // Spend is rounded down to whole blocks before miles are earned
+  const spend=Math.floor((choice.feeMiles==='yes'?charged:bill)/block+1e-6)*block;
+  const miles=spend*num('mpd');
+  // cash is what not using the card is worth: the discount, or the fee avoided
+  return{bill,saved,fee,value,charged,spend,miles,cash:saved+bill*fee,milesWorth:miles*value};
+}
+
+// A bar's solid part is what both sides share. The winner's coloured part is how far ahead it is.
+const pen=document.createElement('canvas').getContext('2d');
+function bar(id,own,rival,top,wins){
+  const el=$(id),gain=el.firstElementChild,solid=(wins?rival:own)/top*100;
+  const label=wins?'+'+money(own-rival):'';
+  pen.font='700 14px Barlow,sans-serif';
+  const fits=el.clientWidth*(100-solid)/100>=pen.measureText(label).width+4;
+  el.style.setProperty('--w',solid+'%');
+  gain.hidden=!wins;
+  gain.textContent=fits?label:'';
+}
+
+function draw(){
+  const c=calc(),diff=c.cash-c.milesWorth,tie=Math.abs(diff)<.005,ahead=money(Math.abs(diff));
+  const noCost=!c.cash,noMiles=noCost&&!c.miles;
+  // A tie goes to cash
+  const answer=!c.bill?'noBill':noMiles?'noMiles':noCost||diff<0&&!tie?'miles':c.saved?'disc':'fee';
+  const [word,lead]={
+    noBill:['Enter a Bill','Add the full price to see which wins.'],
+    noMiles:['No Miles Earned','This purchase doesn’t earn any miles.'],
+    miles:['Take the Miles',noCost?'There’s no discount or fee to weigh up.':`You’re ${ahead} ahead by taking the miles.`],
+    disc:['Take the Discount',`You’re ${ahead} ahead by taking the discount.`],
+    fee:['Avoid the Fee',`You’re ${ahead} ahead by not paying with a Credit Card.`]
+  }[answer];
+
+  $('out').className=answer==='miles'?'miles':answer==='noBill'||answer==='noMiles'?'empty':'';
+  $('word').textContent=word;
+  $('lead').textContent=c.cash&&tie?'It’s even, and cash is certain.':lead;
+
+  const cashLabel=c.fee?'Fees':c.saved?'Discount':'Fees or discount';
+  $('cashLabel').textContent=cashLabel;
+  $('cashValue').textContent=money(c.cash);
+  $('milesLabel').textContent=`Miles Value (${whole(c.miles)}\u00a0miles\u00a0×\u00a0S$${trim(c.value,4)})`;
+  $('milesValue').textContent=money(c.milesWorth);
+  const top=Math.max(c.cash,c.milesWorth,.01);
+  bar('cashBar',c.cash,c.milesWorth,top,diff>0&&!tie);
+  bar('milesBar',c.milesWorth,c.cash,top,diff<0&&!tie);
+  $('rounding').textContent=c.charged-c.spend>.004?`Miles earned on S$${c.spend.toLocaleString('en-SG')} of the ${money(c.charged)} charged.`:'';
+
+  let cpm='';
+  if(c.cash&&!c.miles)cpm=`The card earns no miles here, so ${c.saved?'the discount':'cash'} always wins.`;
+  else if(c.cash){
+    // One more decimal when the cost is close to the visitor's own value
+    const cost=c.cash/c.miles,extra=Math.abs(cost-c.value)<.001?1:0;
+    cpm=`The cost per mile (CPM) is ${(cost*100).toFixed(1+extra)} Cents (S$${cost.toFixed(3+extra)}), which is ${answer==='miles'?'lower than':tie?'the same as':'higher than'} your valuation.`;
+  }
+  $('cpm').textContent=cpm;
+
+  $('copy').hidden=!c.bill;
+  copyText=`Do I take the miles? On a ${money(c.bill)} bill${c.fee?` with a ${trim(c.fee*100,2)}% card fee`:''}: ${word.toLowerCase()}. ${cashLabel} ${money(c.cash)}, miles value ${money(c.milesWorth)} (${whole(c.miles)} miles at ${trim(c.value*100,2)} cents each).`;
+
+  $('unit').textContent=choice.unit;
+  $('priceCash').textContent=money(c.bill-c.saved);
+  $('priceCard').textContent=money(c.charged);
+  $('feeMiles').classList.toggle('open',c.fee>0);
+  $('discSide').classList.toggle('off',side!=='disc');
+  $('feeSide').classList.toggle('off',side!=='fee');
+  all('[data-for] button').forEach(b=>b.setAttribute('aria-pressed',num(b.parentNode.dataset.for)===+b.textContent));
+  all('[data-choice] button').forEach(b=>b.setAttribute('aria-pressed',choice[b.parentNode.dataset.choice]===b.dataset.v));
+  save();
+}
+
+// Discount and fee are either/or: using one clears the other.
+// Tapping switches sides; Tab alone does not, so keyboard users keep their value.
+function use(next){
+  const other=next==='disc'?'fee':'disc';
+  if(side===next&&!num(other))return;
+  side=next;
+  $(other).value='0';
+  if($(other+'Side').contains(document.activeElement))document.activeElement.blur();
+}
+for(const id of ['disc','fee'])$(id+'Side').addEventListener('click',()=>{use(id);draw()});
+
+all('[data-for] button').forEach(b=>b.addEventListener('click',()=>{$(b.parentNode.dataset.for).value=b.textContent;draw()}));
+all('[data-choice] button').forEach(b=>b.addEventListener('click',()=>{choice[b.parentNode.dataset.choice]=b.dataset.v;draw()}));
+document.addEventListener('input',e=>{if(e.target.id==='disc'||e.target.id==='fee')use(e.target.id);draw()});
+document.addEventListener('focusin',e=>{if(e.target.matches('input'))e.target.select()});
+addEventListener('resize',draw);
+document.fonts?.ready.then(draw);
+
+let timer;
+$('copy').addEventListener('click',async()=>{
+  let done='Copied';
+  try{await navigator.clipboard.writeText(copyText)}catch(e){done='Couldn’t copy'}
+  $('copy').textContent=done;
+  clearTimeout(timer);
+  timer=setTimeout(()=>$('copy').textContent='Copy this result',1800);
+});
+
+// On Claude only: keeps what someone typed when the page updates while open
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({v:all('input').map(e=>[e.id,e.value]),choice,side}));
+function start(s){
+  if(s?.v&&s.choice){s.v.forEach(([id,v])=>{if($(id))$(id).value=v});Object.assign(choice,s.choice);side=s.side==='fee'?'fee':'disc'}
+  draw();
+}
+draw();
+hot?.ready?.(start);
+}
+</script>
+</body>
+</html>
