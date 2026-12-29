@@ -88,12 +88,16 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 /* Instagram: always light, to match Instagram's own preview */
 #follow{padding-bottom:clamp(28px,4vw,48px)}
 #follow>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,326px),1fr));gap:16px;margin-top:10px}
-.ig{position:relative;height:148px;overflow:clip;border:1px solid #c9cdd5;border-radius:10px;background:#fff;color:#15171c}
+.ig{position:relative;height:98px;overflow:clip;border:1px solid #c9cdd5;border-radius:10px;background:#fff;color:#15171c}
 .ig:hover{border-color:#15171c}
-.ig iframe{width:100%!important;min-width:0!important;max-width:100%!important;margin:-1px 0 0!important;border:0!important}
-.ig blockquote{display:flex;align-items:center;gap:16px;height:146px;margin:0;padding-inline:20px}
-.ig a{position:absolute;top:52px;right:14px;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:8px;background:#0064d1;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
-.ig a::before{content:"";position:absolute;inset:-52px -14px -52px -100vw}
+/* The preview keeps one fixed size, so this window shows the same part of it on every screen:
+   photo, names and followers. The white patch covers the post count. */
+.ig>div{display:flow-root;position:relative;width:224px;height:96px;overflow:clip}
+.ig>div::after{content:"";position:absolute;inset:68px 0 0 90px;background:#fff}
+.ig iframe{width:326px!important;min-width:0!important;max-width:none!important;margin:-19px 0 0!important;border:0!important}
+.ig blockquote{display:flex;align-items:center;gap:12px;height:96px;margin:0;padding-inline:20px 0}
+.ig a{position:absolute;top:26px;right:14px;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:8px;background:#0064d1;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.ig a::before{content:"";position:absolute;inset:-26px -14px -26px -100vw}
 .ig a:focus-visible{outline:3px solid #15171c;outline-offset:2px}
 .ig svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 @media(max-width:380px){.ig a{padding:0 12px}.ig a span{display:none}}
@@ -189,8 +193,8 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 
 <section class="wrap" id="follow">
   <h2>Follow us on Instagram</h2>
-  <!-- Instagram's script swaps each blockquote for a profile preview. The card is only tall enough
-       for the profile photo and name, so the grid of posts below them is cut off. -->
+  <!-- Instagram's script swaps each blockquote for a profile preview. The card shows only
+       the profile photo, names and follower count from it. -->
   <div>
     <div class="ig">
       <div inert><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/thatjustinng/" data-instgrm-version="14"><span class="photo"><span>J</span></span><b>thatjustinng</b></blockquote></div>
