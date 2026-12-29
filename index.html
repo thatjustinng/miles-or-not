@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 
 /* Answer panel */
 .right{display:flex;flex-direction:column;gap:16px}
-#out{flex:1;display:flex;flex-direction:column;gap:14px;padding:24px 20px;border-radius:10px;background:var(--cash);color:#fff;transition:background .25s,color .25s}
+#out{flex:1;display:flex;flex-direction:column;gap:10px;padding:18px 20px 16px;border-radius:10px;background:var(--cash);color:#fff;transition:background .25s,color .25s}
 #out.miles{background:var(--miles)}
 #out.empty{background:var(--ink);color:var(--bg)}
 #out p:empty{display:none}
@@ -81,7 +81,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 #cashBar .gain{background:var(--cash-gain)}
 .gain:empty{padding:0;min-width:3px}
 .gain[hidden]{display:none}
-.why{display:grid;gap:4px;margin-block:10px}
+.why{display:grid;gap:4px;margin-top:4px}
 #lead{font-size:18px;font-weight:600;line-height:1.3}
 
 /* Instagram: always light, to match Instagram's own preview */
@@ -113,7 +113,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 
 @media(min-width:700px){
   .top{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(20px,3.5vw,40px);padding-block:32px 48px}
-  #out{padding:clamp(20px,2.6vw,28px)}
+  #out{padding:18px clamp(20px,2.6vw,28px) 16px}
   #word{font-size:clamp(44px,6.4vw,70px)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
