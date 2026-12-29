@@ -149,6 +149,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 /* Estimates note */
 .note{margin-bottom:clamp(28px,4vw,48px);padding-block:22px;background:light-dark(#15171c,#1d2129);color:#fff}
 .note p{max-width:80ch}
+.note p+p{margin-top:10px}
 
 @media(max-width:460px){:root{--title:min(34px,9.1vw)}}
 @media(max-width:355px){h2{font-size:27px}}
@@ -216,7 +217,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
       </div>
 
       <div role="group" aria-labelledby="blockLabel">
-        <span class="label" id="blockLabel">Miles are counted in blocks of</span>
+        <span class="label" id="blockLabel">Miles are counted in blocks of*</span>
         <div class="chips" data-choice="block"><button type="button" data-v="1">S$1</button><button type="button" data-v="5">S$5</button></div>
       </div>
 
@@ -265,7 +266,8 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 </section>
 
 <section class="note" aria-label="About these estimates"><div class="wrap">
-  <p>Estimates only, not financial advice. Spending can be rounded down to the nearest S$1 or S$5 blocks. Check your card’s terms for which one applies.</p>
+  <p>Estimates only, not financial advice.</p>
+  <p>*Spending can be rounded down to the nearest S$1 or S$5 blocks. Check your card’s terms for which one applies.</p>
 </div></section>
 </main>
 
