@@ -83,7 +83,6 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .gain[hidden]{display:none}
 .why{display:grid;gap:4px;margin-block:10px}
 #lead{font-size:18px;font-weight:600;line-height:1.3}
-#copy{align-self:flex-start;border-color:currentColor}
 
 /* Instagram: always light, to match Instagram's own preview */
 #follow>div{display:grid;gap:10px;margin-top:8px}
@@ -185,7 +184,6 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
       <div class="row"><b><span id="milesLabel"></span><span id="milesValue"></span></b><div class="bar" id="milesBar"><span class="gain" hidden></span></div></div>
       <p id="rounding"></p>
       <div class="why"><p id="lead"></p><p id="cpm"></p></div>
-      <button type="button" id="copy">Copy this result</button>
     </div>
     <div id="follow">
       <h2>Follow us on Instagram</h2>
@@ -222,7 +220,7 @@ const trim=(n,places)=>String(+n.toFixed(places));
 
 // Button choices, and which of discount or fee is in use
 const choice={unit:'%',feeMiles:'yes',block:'1'};
-let side='disc',copyText='';
+let side='disc';
 
 // Card details are remembered between visits
 const KEY='miles-or-discount';
@@ -295,9 +293,6 @@ function draw(){
   }
   $('cpm').textContent=cpm;
 
-  $('copy').hidden=!c.bill;
-  copyText=`Should I take the miles? On a ${money(c.bill)} bill${c.fee?` with a ${trim(c.fee*100,2)}% card fee`:''}: ${word.toLowerCase()}. ${cashLabel} ${money(c.cash)}, miles value ${money(c.milesWorth)} (${whole(c.miles)} miles at ${trim(c.value*100,2)} cents each).`;
-
   $('unit').textContent=choice.unit;
   $('priceCash').textContent=money(c.bill-c.saved);
   $('priceCard').textContent=money(c.charged);
@@ -326,15 +321,6 @@ document.addEventListener('input',e=>{if(e.target.id==='disc'||e.target.id==='fe
 document.addEventListener('focusin',e=>{if(e.target.matches('input'))e.target.select()});
 addEventListener('resize',draw);
 document.fonts?.ready.then(draw);
-
-let timer;
-$('copy').addEventListener('click',async()=>{
-  let done='Copied';
-  try{await navigator.clipboard.writeText(copyText)}catch(e){done='Couldn’t copy'}
-  $('copy').textContent=done;
-  clearTimeout(timer);
-  timer=setTimeout(()=>$('copy').textContent='Copy this result',1800);
-});
 
 // Load Instagram's previews only when the visitor scrolls near them
 const near=new IntersectionObserver(seen=>{
