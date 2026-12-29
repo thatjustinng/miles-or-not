@@ -48,7 +48,7 @@ p{margin:0}
 .top{display:grid;gap:20px;padding-block:20px 28px}
 .top header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
 /* Light/dark switch: dark track with a sun in light mode, white track with a moon in dark mode */
-#theme{--h:36px;--w:86px;--pad:4px;--knob:calc(var(--h) - 2*var(--pad));--ease:.45s cubic-bezier(.5,.05,.2,1);
+#theme{--h:36px;--w:66px;--pad:4px;--knob:calc(var(--h) - 2*var(--pad));--ease:.45s cubic-bezier(.5,.05,.2,1);
   position:relative;flex:none;width:var(--w);height:var(--h);min-height:0;padding:0;border:0;border-radius:99px;background:#2f3133;transition:background var(--ease)}
 #theme::before{content:"";position:absolute;inset:-7px 0}
 #theme .knob{position:absolute;top:var(--pad);left:var(--pad);width:var(--knob);height:var(--knob);border-radius:50%;background:#fff;color:#15171c;transition:transform var(--ease),background var(--ease),color var(--ease)}
@@ -145,7 +145,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .note{margin-bottom:clamp(28px,4vw,48px);padding-block:22px;background:light-dark(#15171c,#1d2129);color:#fff}
 .note p{max-width:80ch}
 
-@media(max-width:460px){h1{font-size:min(34px,8.5vw)}#theme{--h:30px;--w:60px;--pad:3px}}
+@media(max-width:460px){h1{font-size:min(34px,8.5vw)}#theme{--h:30px;--w:54px;--pad:3px}}
 @media(max-width:355px){h2{font-size:27px}}
 @media(min-width:700px){
   .top{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(20px,3.5vw,40px);padding-block:32px 48px}
