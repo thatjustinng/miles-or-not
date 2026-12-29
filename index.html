@@ -8,6 +8,22 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="claude:search" content="A checkout calculator for Singapore shoppers that says whether to take a discount or pay with a miles card. Enter the bill, the discount, miles per dollar, what a mile is worth to you and any card fee the merchant adds, and choose S$1 or S$5 earning blocks and whether the fee earns miles; it shows the final price with and without the card, and a large panel answers take the miles (green), take the discount or avoid the fee (both blue). Also shows two Instagram profiles, each with a Follow button. Also known as a miles vs cashback calculator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap">
+<script>
+// Light or dark: the visitor's saved choice, or else their device's setting. Runs early so the page doesn't flash.
+{
+  const root=document.documentElement,device=matchMedia('(prefers-color-scheme:dark)');
+  let saved=null;
+  try{saved=localStorage.getItem('theme')}catch(e){}
+  const apply=()=>{root.dataset.theme=saved==='light'||saved==='dark'?saved:device.matches?'dark':'light'};
+  apply();
+  device.addEventListener('change',apply);
+  window.switchTheme=()=>{
+    saved=root.dataset.theme==='dark'?'light':'dark';
+    try{localStorage.setItem('theme',saved)}catch(e){}
+    apply();
+  };
+}
+</script>
 <style>
 /* Colours: light-dark(light mode, dark mode) */
 :root{
@@ -26,11 +42,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 h1,h2,#word{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
 h1,h2,#word{text-transform:uppercase}
 h1{font-size:clamp(34px,6.4vw,72px)}
-h2{font-size:24px}
+h2{font-size:32px}
 p{margin:0}
 .wrap{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
 .top{display:grid;gap:20px;padding-block:20px 28px}
-.top h1{grid-column:1/-1}
+.top header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#theme{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center}
+#theme:hover{border-color:var(--ink)}
+#theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=light] #theme .sun,[data-theme=dark] #theme .moon{display:none}
 
 /* Form */
 .rows{display:flex;flex-direction:column;gap:16px}
@@ -68,7 +88,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .drawer.open>div>div{transform:none}
 
 /* Answer panel */
-.right{display:flex;flex-direction:column;gap:28px}
+.right{display:flex;flex-direction:column;gap:24px}
 #out{flex:1;display:flex;flex-direction:column;gap:10px;padding:18px 20px 16px;border-radius:10px;background:var(--cash);color:#fff;transition:background .25s,color .25s}
 #out.miles{background:var(--miles)}
 #out.empty{background:var(--ink);color:var(--bg)}
@@ -85,9 +105,9 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .why{display:grid;gap:4px;margin-top:4px}
 #lead{font-size:18px;font-weight:600;line-height:1.3}
 
-/* Instagram: always light, to match Instagram's own preview */
-#follow>div{display:grid;gap:24px;margin-top:12px}
-.ig{container-type:inline-size;position:relative;height:82px;overflow:clip;border:1px solid #c9cdd5;border-radius:10px;background:#fff;color:#15171c}
+/* Instagram */
+#follow>div{display:grid;gap:24px;margin-top:18px}
+.ig{container-type:inline-size;position:relative;height:82px;overflow:clip;border:1px solid light-dark(#c9cdd5,#3d434e);border-radius:10px;background:light-dark(#fff,#1d2129);color:var(--ink)}
 .ig:hover a{background:#004fa8}
 /* The preview keeps one fixed size. Instagram sets the text higher than the photo, so each card holds
    the preview twice: one window shows the photo, the other the names and followers, both centred. */
@@ -98,11 +118,15 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .ig iframe{width:326px!important;min-width:0!important;max-width:none!important;border:0!important;transform-origin:0 0}
 .pic iframe{margin:-22px 0 0 -1px!important;transform:scale(.85)}
 .txt iframe{margin:-12px 0 0 -87px!important;transform:scale(.92)}
+/* Instagram's preview is always light. In dark mode, flip the text's colours, drop its background,
+   and trim the photo to its circle. */
+[data-theme=dark] .txt iframe{filter:invert(1);mix-blend-mode:screen}
+[data-theme=dark] .pic{clip-path:circle(28.500px at 44px 40px)}
 .ig blockquote{display:flex;align-items:center;height:80px;margin:0}
 .pic blockquote{padding-left:16px}
 .ig a{position:absolute;top:12px;right:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:150px;height:56px;border-radius:10px;background:#0064d1;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 .ig a::before{content:"";position:absolute;inset:-12px -16px -12px -100vw}
-.ig a:focus-visible{outline:3px solid #15171c;outline-offset:2px}
+.ig a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .ig svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 @container(max-width:430px){.ig a{width:106px;gap:6px;font-size:16px}.ig svg{width:20px;height:20px}}
 @container(max-width:315px){.ig a{width:56px}.ig a span{display:none}}
@@ -113,6 +137,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .note{margin-bottom:clamp(28px,4vw,48px);padding-block:22px;background:light-dark(#15171c,#1d2129);color:#fff}
 .note p{max-width:80ch}
 
+@media(max-width:355px){h1{font-size:29px}}
 @media(min-width:700px){
   .top{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(20px,3.5vw,40px);padding-block:32px 48px}
   .rows{height:100%;justify-content:space-between}
@@ -126,7 +151,13 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 <main>
 <section class="wrap top">
 
-  <h1>Should I Take the Miles?</h1>
+  <header>
+    <h1>Should I Take the Miles?</h1>
+    <button type="button" id="theme" aria-label="Switch between light and dark mode" title="Light or dark mode">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z"/></svg>
+    </button>
+  </header>
 
   <div>
     <div class="rows">
@@ -334,6 +365,7 @@ all('[data-for] button').forEach(b=>b.addEventListener('click',()=>{$(b.parentNo
 all('[data-choice] button').forEach(b=>b.addEventListener('click',()=>{choice[b.parentNode.dataset.choice]=b.dataset.v;draw()}));
 document.addEventListener('input',e=>{if(e.target.id==='disc'||e.target.id==='fee')use(e.target.id);draw()});
 document.addEventListener('focusin',e=>{if(e.target.matches('input'))e.target.select()});
+$('theme').addEventListener('click',switchTheme);
 addEventListener('resize',draw);
 document.fonts?.ready.then(draw);
 
