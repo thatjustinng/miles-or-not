@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Do I Take the Miles?</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="A checkout calculator for Singapore shoppers that says whether to take a discount or pay with a miles card. Enter the bill, the discount, miles per dollar, what a mile is worth to you and any card fee the merchant adds, and choose S$1 or S$5 earning blocks and whether the fee earns miles; it shows the final price with and without the card, and a large panel answers take the miles (green), take the discount or avoid the fee (both blue). Also shows previews of two Instagram profiles to follow. Also known as a miles vs cashback calculator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@400;600;700&display=swap">
 <style>
@@ -85,7 +87,7 @@ button:focus-visible,#follow a:focus-visible{outline:3px solid var(--focus);outl
 
 /* Instagram */
 #follow{padding-bottom:clamp(28px,4vw,48px)}
-#follow>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,326px),1fr));gap:16px;margin-top:10px;align-items:start}
+#follow>div{position:relative;overflow:clip;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,326px),1fr));gap:16px;margin-top:10px;align-items:start}
 #follow blockquote{margin:0}
 #follow iframe{width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important}
 #follow a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:15px;line-height:1.3}
