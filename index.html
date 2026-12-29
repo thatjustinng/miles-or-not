@@ -86,9 +86,8 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 #copy{align-self:flex-start;border-color:currentColor}
 
 /* Instagram: always light, to match Instagram's own preview */
-#follow{margin-top:auto;padding-top:6px}
 #follow>div{display:grid;gap:10px;margin-top:8px}
-.ig{container-type:inline-size;position:relative;height:98px;overflow:clip;border:1px solid #fff;border-radius:10px;background:#fff;color:#15171c}
+.ig{container-type:inline-size;position:relative;height:98px;overflow:clip;border:1px solid #c9cdd5;border-radius:10px;background:#fff;color:#15171c}
 .ig:hover a{background:#004fa8}
 /* The preview keeps one fixed size, so this window shows the same part of it on every screen:
    photo, names and followers. The white patch covers the post count. */
@@ -187,19 +186,19 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
       <p id="rounding"></p>
       <div class="why"><p id="lead"></p><p id="cpm"></p></div>
       <button type="button" id="copy">Copy this result</button>
-      <div id="follow" aria-live="off">
-        <h2>Follow us on Instagram</h2>
-        <!-- Instagram's script swaps each blockquote for a profile preview. The card shows only
-             the profile photo, names and follower count from it. -->
-        <div>
-          <div class="ig">
-            <div inert><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/thatjustinng/" data-instgrm-version="14"><span class="photo"><span>J</span></span><b>thatjustinng</b></blockquote></div>
-            <a href="https://www.instagram.com/thatjustinng/" target="_blank" rel="noopener" aria-label="Follow thatjustinng on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6s7 2 7 6M19 7v6M16 10h6"/></svg><span>Follow</span></a>
-          </div>
-          <div class="ig">
-            <div inert><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/amandalpaca/" data-instgrm-version="14"><span class="photo"><span>A</span></span><b>amandalpaca</b></blockquote></div>
-            <a href="https://www.instagram.com/amandalpaca/" target="_blank" rel="noopener" aria-label="Follow amandalpaca on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6s7 2 7 6M19 7v6M16 10h6"/></svg><span>Follow</span></a>
-          </div>
+    </div>
+    <div id="follow">
+      <h2>Follow us on Instagram</h2>
+      <!-- Instagram's script swaps each blockquote for a profile preview. The card shows only
+           the profile photo, names and follower count from it. -->
+      <div>
+        <div class="ig">
+          <div inert><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/thatjustinng/" data-instgrm-version="14"><span class="photo"><span>J</span></span><b>thatjustinng</b></blockquote></div>
+          <a href="https://www.instagram.com/thatjustinng/" target="_blank" rel="noopener" aria-label="Follow thatjustinng on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6s7 2 7 6M19 7v6M16 10h6"/></svg><span>Follow</span></a>
+        </div>
+        <div class="ig">
+          <div inert><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/amandalpaca/" data-instgrm-version="14"><span class="photo"><span>A</span></span><b>amandalpaca</b></blockquote></div>
+          <a href="https://www.instagram.com/amandalpaca/" target="_blank" rel="noopener" aria-label="Follow amandalpaca on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6s7 2 7 6M19 7v6M16 10h6"/></svg><span>Follow</span></a>
         </div>
       </div>
     </div>
