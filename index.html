@@ -47,10 +47,18 @@ p{margin:0}
 .wrap{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
 .top{display:grid;gap:20px;padding-block:20px 28px}
 .top header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
-#theme{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center}
-#theme:hover{border-color:var(--ink)}
-#theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-[data-theme=light] #theme .sun,[data-theme=dark] #theme .moon{display:none}
+/* Light/dark switch: dark track with a sun in light mode, white track with a moon in dark mode */
+#theme{--h:36px;--w:86px;--pad:4px;--knob:calc(var(--h) - 2*var(--pad));--ease:.45s cubic-bezier(.5,.05,.2,1);
+  position:relative;flex:none;width:var(--w);height:var(--h);min-height:0;padding:0;border:0;border-radius:99px;background:#2f3133;transition:background var(--ease)}
+#theme::before{content:"";position:absolute;inset:-7px 0}
+#theme .knob{position:absolute;top:var(--pad);left:var(--pad);width:var(--knob);height:var(--knob);border-radius:50%;background:#fff;color:#15171c;transition:transform var(--ease),background var(--ease),color var(--ease)}
+#theme svg{position:absolute;inset:14%;width:72%;height:72%;transition:transform var(--ease),opacity .25s}
+#theme .sun{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#theme .moon{fill:currentColor;opacity:0;transform:rotate(-120deg) scale(.4)}
+[data-theme=dark] #theme{background:#fff}
+[data-theme=dark] #theme .knob{transform:translateX(calc(var(--w) - var(--h)));background:#000;color:#fff}
+[data-theme=dark] #theme .sun{opacity:0;transform:rotate(120deg) scale(.4)}
+[data-theme=dark] #theme .moon{opacity:1;transform:none}
 
 /* Form */
 .rows{display:flex;flex-direction:column;gap:16px}
@@ -88,8 +96,8 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .drawer.open>div>div{transform:none}
 
 /* Answer panel */
-.right{display:flex;flex-direction:column;gap:24px}
-#out{flex:1;display:flex;flex-direction:column;gap:10px;padding:18px 20px 16px;border-radius:10px;background:var(--cash);color:#fff;transition:background .25s,color .25s}
+.right{display:flex;flex-direction:column;gap:31px}
+#out{flex:1;display:flex;flex-direction:column;gap:10px;padding:26px 20px 24px;border-radius:10px;background:var(--cash);color:#fff;transition:background .25s,color .25s}
 #out.miles{background:var(--miles)}
 #out.empty{background:var(--ink);color:var(--bg)}
 #out p:empty{display:none}
@@ -106,7 +114,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 #lead{font-size:18px;font-weight:600;line-height:1.3}
 
 /* Instagram */
-#follow>div{display:grid;gap:14px;margin-top:18px}
+#follow>div{display:grid;gap:14px;margin-top:11px}
 .ig{container-type:inline-size;position:relative;height:82px;overflow:clip;border:1px solid light-dark(#c9cdd5,#3d434e);border-radius:10px;background:light-dark(#fff,#1d2129);color:var(--ink)}
 .ig:hover a{background:#004fa8}
 /* The preview keeps one fixed size. Instagram sets the text higher than the photo, so each card holds
@@ -121,7 +129,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 /* Instagram's preview is always light. In dark mode, flip the text's colours, drop its background,
    and trim the photo to its circle. */
 [data-theme=dark] .txt iframe{filter:invert(1);mix-blend-mode:screen}
-[data-theme=dark] .pic{clip-path:circle(28.500px at 44px 40px)}
+[data-theme=dark] .pic{clip-path:circle(28px at 44px 40px)}
 .ig blockquote{display:flex;align-items:center;height:80px;margin:0}
 .pic blockquote{padding-left:16px}
 .ig a{position:absolute;top:12px;right:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:150px;height:56px;border-radius:10px;background:#0064d1;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
@@ -137,12 +145,13 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .note{margin-bottom:clamp(28px,4vw,48px);padding-block:22px;background:light-dark(#15171c,#1d2129);color:#fff}
 .note p{max-width:80ch}
 
-@media(max-width:355px){h1{font-size:29px}h2{font-size:27px}}
+@media(max-width:460px){h1{font-size:min(34px,8.5vw)}#theme{--h:30px;--w:60px;--pad:3px}}
+@media(max-width:355px){h2{font-size:27px}}
 @media(min-width:700px){
   .top{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(20px,3.5vw,40px);padding-block:32px 48px}
   .rows{height:100%;justify-content:space-between}
   h2{font-size:min(42px,5.4vw)}
-  #out{padding:18px clamp(20px,2.6vw,28px) 16px}
+  #out{padding:26px clamp(20px,2.6vw,28px) 24px}
   #word{font-size:clamp(44px,6.4vw,70px)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -154,10 +163,10 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 
   <header>
     <h1>Should I Take the Miles?</h1>
-    <button type="button" id="theme" aria-label="Switch between light and dark mode" title="Light or dark mode">
-      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+    <button type="button" id="theme" role="switch" aria-label="Dark mode"><span class="knob">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z"/></svg>
-    </button>
+    </span></button>
   </header>
 
   <div>
@@ -366,6 +375,9 @@ all('[data-for] button').forEach(b=>b.addEventListener('click',()=>{$(b.parentNo
 all('[data-choice] button').forEach(b=>b.addEventListener('click',()=>{choice[b.parentNode.dataset.choice]=b.dataset.v;draw()}));
 document.addEventListener('input',e=>{if(e.target.id==='disc'||e.target.id==='fee')use(e.target.id);draw()});
 document.addEventListener('focusin',e=>{if(e.target.matches('input'))e.target.select()});
+const showTheme=()=>$('theme').setAttribute('aria-checked',document.documentElement.dataset.theme==='dark');
+new MutationObserver(showTheme).observe(document.documentElement,{attributeFilter:['data-theme']});
+showTheme();
 $('theme').addEventListener('click',switchTheme);
 addEventListener('resize',draw);
 document.fonts?.ready.then(draw);
