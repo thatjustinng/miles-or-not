@@ -290,7 +290,7 @@ function draw(){
   $('word').textContent=word;
   $('lead').textContent=c.cash&&tie?'It’s even, and cash is certain.':lead;
 
-  const cashLabel=c.fee?'Fees':c.saved?'Disc.':'Fees or disc.';
+  const cashLabel=c.fee?'Fees':c.saved?'Discount':'Fees or discount';
   $('cashLabel').textContent=cashLabel;
   $('cashValue').textContent=money(c.cash);
   $('milesLabel').textContent=`Miles Value (${whole(c.miles)}\u00a0miles\u00a0×\u00a0S$${trim(c.value,4)})`;
