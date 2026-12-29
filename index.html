@@ -127,10 +127,14 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .ig iframe{width:326px!important;min-width:0!important;max-width:none!important;border:0!important;transform-origin:0 0}
 .pic iframe{margin:-22px 0 0 -1px!important;transform:scale(.85)}
 .txt iframe{margin:-12px 0 0 -87px!important;transform:scale(.92)}
-/* Instagram's preview is always light. In dark mode, flip the text's colours, drop its background,
+/* The cards are the opposite of the page: dark on a light page, light on a dark one. */
+[data-theme=light] .ig{color-scheme:dark}
+[data-theme=dark] .ig{color-scheme:light}
+/* Instagram's preview is always light. On a dark card, flip the text's colours, drop its background,
    and trim the photo to its circle. */
-[data-theme=dark] .txt iframe{filter:invert(1);mix-blend-mode:screen}
-[data-theme=dark] .pic{clip-path:circle(28px at 44px 40px)}
+.ig iframe{color-scheme:light}
+[data-theme=light] .txt iframe{filter:invert(1);mix-blend-mode:screen}
+[data-theme=light] .pic{clip-path:circle(27.5px at 44px 40.5px)}
 .ig blockquote{display:flex;align-items:center;height:80px;margin:0}
 .pic blockquote{padding-left:16px}
 .ig a{position:absolute;top:12px;right:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:150px;height:56px;border-radius:10px;background:#0064d1;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
