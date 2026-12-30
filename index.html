@@ -349,7 +349,7 @@ function draw(){
   else if(c.cash){
     // One more decimal when the cost is close to the visitor's own value
     const cost=c.cash/c.miles,extra=Math.abs(cost-c.value)<.001?1:0;
-    cpm=`The cost per mile (CPM) is ${(cost*100).toFixed(1+extra)} Cents (S$${cost.toFixed(3+extra)}), which is ${answer==='miles'?'lower than':tie?'the same as':'higher than'} your valuation.`;
+    cpm=`The cost/cents per mile (CPM) is ~${(cost*100).toFixed(1+extra)} Cents (S$${cost.toFixed(4+extra)}), which is ${answer==='miles'?'lower than':tie?'the same as':'higher than'} your valuation.`;
   }
   $('cpm').textContent=cpm;
 
