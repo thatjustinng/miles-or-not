@@ -405,12 +405,20 @@ all('.ig a').forEach(a=>a.addEventListener('click',()=>gtag('event','follow_clic
 const near=new IntersectionObserver(seen=>{
   if(!seen.some(e=>e.isIntersecting))return;
   near.disconnect();
+  // Offline, the plain cards stay until the connection is back
+  if(navigator.onLine)loadPreviews();
+  else addEventListener('online',loadPreviews,{once:true});
+},{rootMargin:'400px'});
+function loadPreviews(){
   const s=document.createElement('script');
   s.async=true;
   s.src='https://www.instagram.com/embed.js';
   document.body.append(s);
-},{rootMargin:'400px'});
+}
 near.observe($('follow'));
+
+// Save the calculator on the device so it also opens offline
+if(location.hostname.endsWith('.github.io')||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 
 // On Claude only: keeps what someone typed when the page updates while open
 const hot=window.claude?.hot;
