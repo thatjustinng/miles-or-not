@@ -398,6 +398,9 @@ showLine();
 addEventListener('resize',draw);
 document.fonts?.ready.then(draw);
 
+// Count Follow clicks in Google Analytics, one event name per account
+all('.ig a').forEach(a=>a.addEventListener('click',()=>gtag('event','follow_click_'+new URL(a.href).pathname.split('/')[1])));
+
 // Load Instagram's previews only when the visitor scrolls near them
 const near=new IntersectionObserver(seen=>{
   if(!seen.some(e=>e.isIntersecting))return;
